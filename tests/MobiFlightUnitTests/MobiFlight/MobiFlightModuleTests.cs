@@ -209,13 +209,6 @@ namespace MobiFlight.Tests
 
         [TestMethod()]
         [Ignore]
-        public void GenerateNewSerialTest()
-        {
-            Assert.Fail();
-        }
-
-        [TestMethod()]
-        [Ignore]
         public void HasFirmwareFeatureTest()
         {
             Assert.Fail();
@@ -865,6 +858,48 @@ namespace MobiFlight.Tests
             // Assert
             Assert.IsNull(module.Config);
             Assert.IsEmpty(module.GetConnectedDevices());
+        }
+
+        #endregion
+
+        #region GenerateNewSerial Tests
+
+        // Issue 3688: the firmware answers GenNewSerial with Info and the new serial, not with Status.
+        private static readonly string NewSerialReply =
+            $"{(int)MobiFlightModule.Command.Info},SN-E6635C469F6F3331;";
+
+        [TestMethod()]
+        public void GenerateNewSerial_ShouldTakeSerialFromInfoReply_WhenBoardAnswers()
+        {
+            // Arrange
+            var transport = new ScriptedTransport(NewSerialReply);
+            var module = CreateModuleWithTransport(transport);
+            module.CoreVersion = "3.1.4";
+            module.Serial = "SN-123-ABC";
+
+            // Act
+            var result = module.GenerateNewSerial();
+
+            // Assert
+            Assert.IsTrue(result, "The Info reply should count as the answer.");
+            Assert.AreEqual("SN-E6635C469F6F3331", module.Serial, "Serial should come from the reply.");
+        }
+
+        [TestMethod()]
+        public void GenerateNewSerial_ShouldKeepSerial_WhenBoardDoesNotAnswer()
+        {
+            // Arrange
+            var transport = new ScriptedTransport();
+            var module = CreateModuleWithTransport(transport);
+            module.CoreVersion = "3.1.4";
+            module.Serial = "SN-123-ABC";
+
+            // Act
+            var result = module.GenerateNewSerial();
+
+            // Assert
+            Assert.IsFalse(result, "A board that does not answer should give false.");
+            Assert.AreEqual("SN-123-ABC", module.Serial, "Serial should not change without a reply.");
         }
 
         #endregion

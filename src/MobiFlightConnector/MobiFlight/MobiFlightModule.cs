@@ -1365,9 +1365,14 @@ namespace MobiFlight
             {
                 throw new FirmwareVersionTooLowException(minVersion, currentVersion);
             }
-            SendCommand command = new SendCommand((int)MobiFlightModule.Command.GenNewSerial, (int)MobiFlightModule.Command.Status, CommandTimeout);
-            ReceivedCommand StatusCommand = this._cmdMessenger.SendCommand(command);
-            return StatusCommand.Ok;
+            // Issue 3688: the firmware answers GenNewSerial with Info and the new serial, not with Status.
+            SendCommand command = new SendCommand((int)MobiFlightModule.Command.GenNewSerial, (int)MobiFlightModule.Command.Info, CommandTimeout);
+            ReceivedCommand reply = this._cmdMessenger.SendCommand(command);
+            if (reply.Ok)
+            {
+                Serial = reply.ReadStringArg();
+            }
+            return reply.Ok;
         }
 
         public bool HasFirmwareFeature(String FirmwareFeature)

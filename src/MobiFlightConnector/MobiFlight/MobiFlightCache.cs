@@ -807,11 +807,28 @@ namespace MobiFlight
             AvailableComModules.Add(module.ToMobiFlightModuleInfo());
             
             if (module.HasMfFirmware())
+            {
+                RemoveOldSerial(module, oldDevInfo);
                 RegisterModule(module, module.ToMobiFlightModuleInfo(), true);
+            }
             else
                 UnregisterModule(module, oldDevInfo);
 
             return module;
+        }
+
+        // Issue 3688: after "Regenerate Serial" the module is in Modules under its old serial, and RegisterModule() adds the new serial.
+        // Remove the old entry. Otherwise a board that comes back with the old serial is refused as a duplicate of its own old entry.
+        // Also remove the input handler of the old entry: RegisterModule() adds it again, and each input event would come twice.
+        private void RemoveOldSerial(MobiFlightModule module, MobiFlightModuleInfo oldDevInfo)
+        {
+            var serialChanged = oldDevInfo is not null && !String.IsNullOrEmpty(oldDevInfo.Serial) && oldDevInfo.Serial != module.Serial;
+            if (!serialChanged) return;
+
+            if (!Modules.TryRemove(oldDevInfo.Serial, out var oldModule)) return;
+
+            oldModule.OnInputDeviceAction -= Module_OnButtonPressed;
+            Log.Instance.log($"Serial on {module.Port} changed from {oldDevInfo.Serial} to {module.Serial}.", LogSeverity.Debug);
         }
 
         public MobiFlightModule GetModuleBySerial(string serial)

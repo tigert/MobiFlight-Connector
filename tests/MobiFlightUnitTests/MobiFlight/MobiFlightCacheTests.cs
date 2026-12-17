@@ -1,7 +1,9 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using CommandMessenger;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 namespace MobiFlight.Tests
 {
@@ -76,6 +78,82 @@ namespace MobiFlight.Tests
             // The cached module should now have the new name
             Assert.AreEqual("NewName", cachedModule.Name, "The cached module's Name property should be updated by UpdateConnectedModuleName");
         }
+
+        #region RefreshModule Tests
+
+        [TestMethod()]
+        public void RefreshModule_ShouldRemoveOldSerial_WhenSerialOnPortChanged()
+        {
+            // Arrange
+            var cache = new TestableMobiFlightCache();
+            var module = CreateMobiFlightModule("COM1", "SN-123-ABC");
+            cache.RefreshModule(module);
+            // Issue 3688: "Regenerate Serial" changes the serial of the registered module.
+            module.Serial = "SN-E6635C469F6F3331";
+
+            // Act
+            cache.RefreshModule(module);
+
+            // Assert
+            Assert.IsNull(cache.GetModuleBySerial("SN-123-ABC"), "The old serial should not stay in the module list.");
+            Assert.AreSame(module, cache.GetModuleBySerial("SN-E6635C469F6F3331"), "The module should be in the list with the new serial.");
+        }
+
+        [TestMethod()]
+        public void RefreshModule_ShouldRaiseInputEventsOnce_WhenSerialOnPortChanged()
+        {
+            // Arrange
+            var cache = new TestableMobiFlightCache();
+            var module = CreateMobiFlightModule("COM1", "SN-123-ABC");
+            cache.RefreshModule(module);
+            module.Serial = "SN-E6635C469F6F3331";
+            var buttonEvents = 0;
+            cache.OnButtonPressed += (sender, e) => buttonEvents++;
+
+            // Act
+            cache.RefreshModule(module);
+            RaiseButtonChange(module);
+
+            // Assert
+            Assert.AreEqual(1, buttonEvents, "Each input event of the board should reach the cache once.");
+        }
+
+        [TestMethod()]
+        public void RefreshModule_ShouldKeepModule_WhenSerialIsUnchanged()
+        {
+            // Arrange
+            var cache = new TestableMobiFlightCache();
+            var module = CreateMobiFlightModule("COM1", "SN-123-ABC");
+            cache.RefreshModule(module);
+
+            // Act
+            cache.RefreshModule(module);
+
+            // Assert
+            Assert.AreSame(module, cache.GetModuleBySerial("SN-123-ABC"), "The module should stay in the list with its serial.");
+        }
+
+        // Builds a module with MobiFlight firmware and no serial port.
+        private static MobiFlightModule CreateMobiFlightModule(string port, string serial)
+        {
+            return new MobiFlightModule(port, CreateMinimalBoard())
+            {
+                Serial = serial,
+                Name = "TestBoard",
+                Version = "3.1.4" // So HasMfFirmware() returns true
+            };
+        }
+
+        // Raises a button event on the module, as a ButtonChange command from the firmware does.
+        private static void RaiseButtonChange(MobiFlightModule module)
+        {
+            var command = new ReceivedCommand(new[] { ((int)MobiFlightModule.Command.ButtonChange).ToString(), "Button", "0" });
+            var onButtonChange = typeof(MobiFlightModule).GetMethod("OnButtonChange", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.IsNotNull(onButtonChange, "OnButtonChange should exist.");
+            onButtonChange.Invoke(module, new object[] { command });
+        }
+
+        #endregion
 
         // Testable subclass to expose internal members for testing
         private class TestableMobiFlightCache : MobiFlightCache
