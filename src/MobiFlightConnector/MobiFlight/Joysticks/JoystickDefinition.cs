@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using MobiFlight.Controllers;
+using System.Collections.Generic;
 
 namespace MobiFlight
 {
@@ -51,7 +52,7 @@ namespace MobiFlight
         }
     }
 
-    public class JoystickDefinition : IMigrateable
+    public class JoystickDefinition : IMigrateable, IControllerRoleDefinition
     {
         /// <summary>
         /// List of inputs supported by the device.
@@ -95,6 +96,30 @@ namespace MobiFlight
         {
             var input = Inputs?.Find(Inputs => Inputs.Name == deviceName);
             return input?.Label ?? deviceName;
+        }
+
+        /// <summary>
+        /// Finds the role of an input by its device name, e.g. "Button 1" -> "cdu.lsk.1l".
+        /// </summary>
+        /// <returns>The role, or null if the input is not found or has no role.</returns>
+        public string FindDeviceRole(string deviceName)
+        {
+            return FindInputByName(deviceName)?.Role;
+        }
+
+        /// <summary>
+        /// Finds the device name of the input with a role, e.g. "cdu.lsk.1l" -> "Button 43".
+        /// </summary>
+        /// <returns>The device name, or null if no input has this role.</returns>
+        public string FindDeviceNameByRole(string deviceRole)
+        {
+            // Without this check, a null role would match the first input that has no role.
+            if (string.IsNullOrEmpty(deviceRole))
+            {
+                return null;
+            }
+
+            return Inputs?.Find(input => input.Role == deviceRole)?.Name;
         }
 
         /// <summary>

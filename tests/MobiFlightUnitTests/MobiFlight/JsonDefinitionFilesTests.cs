@@ -1,5 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MobiFlight.CustomDevices;
+using Newtonsoft.Json.Linq;
+using System.IO;
+using System.Linq;
 
 namespace MobiFlight.Tests
 {
@@ -52,6 +55,34 @@ namespace MobiFlight.Tests
             var manager = new JoystickManager();
 
             Assert.IsFalse(manager.LoadingError);
+        }
+
+        [TestMethod()]
+        public void JoystickDefinitionFiles_ShouldHaveUniqueInputRolesFromCatalog()
+        {
+            // Arrange
+            var manager = new JoystickManager();
+            var catalog = JObject.Parse(File.ReadAllText("assets/Controllers/control-roles.json"));
+            var knownRoles = ((JObject)catalog["Roles"]).Properties().Select(property => property.Name).ToHashSet();
+
+            // Act
+            var definitionsWithInputRoles = manager.Definitions
+                .Where(definition => definition.Inputs?.Exists(input => input.Role is not null) == true)
+                .ToList();
+
+            // Assert
+            Assert.IsNotEmpty(definitionsWithInputRoles, "No definition file has input roles. Are the files copied?");
+            foreach (var definition in definitionsWithInputRoles)
+            {
+                var inputRoles = definition.Inputs
+                    .Where(input => input.Role is not null)
+                    .Select(input => input.Role)
+                    .ToList();
+                var duplicateRoles = inputRoles.GroupBy(role => role).Where(group => group.Count() > 1).Select(group => group.Key);
+
+                Assert.IsEmpty(duplicateRoles, $"{definition.InstanceName}: an input role must not occur twice.");
+                Assert.IsEmpty(inputRoles.Except(knownRoles), $"{definition.InstanceName}: an input role is not in control-roles.json.");
+            }
         }
 
         [TestMethod()]

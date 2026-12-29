@@ -39,6 +39,13 @@
             "description": "Friendly label for the input. Required.",
             "type": "string"
           },
+          "Role": {
+            "$id": "#root/Inputs/items/Role",
+            "title": "Role",
+            "type": "string",
+            "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+            "description": "What the input does, as a dotted ID from `Controllers/control-roles.json`, e.g. `cdu.lsk.1l`. Inputs with the same role do the same job on different devices. Optional."
+          },
           "Type": {
             "$id": "#root/Inputs/items/Type",
             "title": "Type",

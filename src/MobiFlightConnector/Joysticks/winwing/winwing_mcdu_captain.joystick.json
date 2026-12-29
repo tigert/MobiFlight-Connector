@@ -7,372 +7,446 @@
     {
       "Id": 1,
       "Type": "Button",
-      "Label": "Line-Select-Key 1L"
+      "Label": "Line-Select-Key 1L",
+      "Role": "cdu.lsk.1l"
     },
     {
       "Id": 2,
       "Type": "Button",
-      "Label": "Line-Select-Key 2L"
+      "Label": "Line-Select-Key 2L",
+      "Role": "cdu.lsk.2l"
     },
     {
       "Id": 3,
       "Type": "Button",
-      "Label": "Line-Select-Key 3L"
+      "Label": "Line-Select-Key 3L",
+      "Role": "cdu.lsk.3l"
     },
     {
       "Id": 4,
       "Type": "Button",
-      "Label": "Line-Select-Key 4L"
+      "Label": "Line-Select-Key 4L",
+      "Role": "cdu.lsk.4l"
     },
     {
       "Id": 5,
       "Type": "Button",
-      "Label": "Line-Select-Key 5L"
+      "Label": "Line-Select-Key 5L",
+      "Role": "cdu.lsk.5l"
     },
     {
       "Id": 6,
       "Type": "Button",
-      "Label": "Line-Select-Key 6L"
+      "Label": "Line-Select-Key 6L",
+      "Role": "cdu.lsk.6l"
     },
     {
       "Id": 7,
       "Type": "Button",
-      "Label": "Line-Select-Key 1R"
+      "Label": "Line-Select-Key 1R",
+      "Role": "cdu.lsk.1r"
     },
     {
       "Id": 8,
       "Type": "Button",
-      "Label": "Line-Select-Key 2R"
+      "Label": "Line-Select-Key 2R",
+      "Role": "cdu.lsk.2r"
     },
     {
       "Id": 9,
       "Type": "Button",
-      "Label": "Line-Select-Key 3R"
+      "Label": "Line-Select-Key 3R",
+      "Role": "cdu.lsk.3r"
     },
     {
       "Id": 10,
       "Type": "Button",
-      "Label": "Line-Select-Key 4R"
+      "Label": "Line-Select-Key 4R",
+      "Role": "cdu.lsk.4r"
     },
     {
       "Id": 11,
       "Type": "Button",
-      "Label": "Line-Select-Key 5R"
+      "Label": "Line-Select-Key 5R",
+      "Role": "cdu.lsk.5r"
     },
     {
       "Id": 12,
       "Type": "Button",
-      "Label": "Line-Select-Key 6R"
+      "Label": "Line-Select-Key 6R",
+      "Role": "cdu.lsk.6r"
     },
     {
       "Id": 13,
       "Type": "Button",
-      "Label": "DIR Button"
+      "Label": "DIR Button",
+      "Role": "cdu.key.dir"
     },
     {
       "Id": 14,
       "Type": "Button",
-      "Label": "PROG Button"
+      "Label": "PROG Button",
+      "Role": "cdu.key.prog"
     },
     {
       "Id": 15,
       "Type": "Button",
-      "Label": "PERF Button"
+      "Label": "PERF Button",
+      "Role": "cdu.key.perf"
     },
     {
       "Id": 16,
       "Type": "Button",
-      "Label": "INIT Button"
+      "Label": "INIT Button",
+      "Role": "cdu.key.init"
     },
     {
       "Id": 17,
       "Type": "Button",
-      "Label": "DATA Button"
+      "Label": "DATA Button",
+      "Role": "cdu.key.data"
     },
     {
       "Id": 18,
       "Type": "Button",
-      "Label": "Blank Button R"
+      "Label": "Blank Button R",
+      "Role": "cdu.key.blank-r"
     },
     {
       "Id": 19,
       "Type": "Button",
-      "Label": "BRT Button"
+      "Label": "BRT Button",
+      "Role": "cdu.key.brt"
     },
     {
       "Id": 20,
       "Type": "Button",
-      "Label": "F-PLN Button"
+      "Label": "F-PLN Button",
+      "Role": "cdu.key.f-pln"
     },
     {
       "Id": 21,
       "Type": "Button",
-      "Label": "RAD NAV Button"
+      "Label": "RAD NAV Button",
+      "Role": "cdu.key.nav-rad"
     },
     {
       "Id": 22,
       "Type": "Button",
-      "Label": "FUEL PRED Button"
+      "Label": "FUEL PRED Button",
+      "Role": "cdu.key.fuel-pred"
     },
     {
       "Id": 23,
       "Type": "Button",
-      "Label": "SEC F-PLN Button"
+      "Label": "SEC F-PLN Button",
+      "Role": "cdu.key.sec-f-pln"
     },
     {
       "Id": 24,
       "Type": "Button",
-      "Label": "ATC COMM Button"
+      "Label": "ATC COMM Button",
+      "Role": "cdu.key.atc-comm"
     },
     {
       "Id": 25,
       "Type": "Button",
-      "Label": "MCDU MENU Button"
+      "Label": "MCDU MENU Button",
+      "Role": "cdu.key.menu"
     },
     {
       "Id": 26,
       "Type": "Button",
-      "Label": "DIM Button"
+      "Label": "DIM Button",
+      "Role": "cdu.key.dim"
     },
     {
       "Id": 27,
       "Type": "Button",
-      "Label": "AIRPORT Button"
+      "Label": "AIRPORT Button",
+      "Role": "cdu.key.airport"
     },
     {
       "Id": 28,
       "Type": "Button",
-      "Label": "Blank Button L"
+      "Label": "Blank Button L",
+      "Role": "cdu.key.blank-l"
     },
     {
       "Id": 29,
       "Type": "Button",
-      "Label": "Left-Arrow Button"
+      "Label": "Left-Arrow Button",
+      "Role": "cdu.key.prev-page"
     },
     {
       "Id": 30,
       "Type": "Button",
-      "Label": "Up-Arrow Button"
+      "Label": "Up-Arrow Button",
+      "Role": "cdu.key.up"
     },
     {
       "Id": 31,
       "Type": "Button",
-      "Label": "Right-Arrow Button"
+      "Label": "Right-Arrow Button",
+      "Role": "cdu.key.next-page"
     },
     {
       "Id": 32,
       "Type": "Button",
-      "Label": "Down-Arrow Button"
+      "Label": "Down-Arrow Button",
+      "Role": "cdu.key.down"
     },
     {
       "Id": 33,
       "Type": "Button",
-      "Label": "1 Button"
+      "Label": "1 Button",
+      "Role": "cdu.key.1"
     },
     {
       "Id": 34,
       "Type": "Button",
-      "Label": "2 Button"
+      "Label": "2 Button",
+      "Role": "cdu.key.2"
     },
     {
       "Id": 35,
       "Type": "Button",
-      "Label": "3 Button"
+      "Label": "3 Button",
+      "Role": "cdu.key.3"
     },
     {
       "Id": 36,
       "Type": "Button",
-      "Label": "4 Button"
+      "Label": "4 Button",
+      "Role": "cdu.key.4"
     },
     {
       "Id": 37,
       "Type": "Button",
-      "Label": "5 Button"
+      "Label": "5 Button",
+      "Role": "cdu.key.5"
     },
     {
       "Id": 38,
       "Type": "Button",
-      "Label": "6 Button"
+      "Label": "6 Button",
+      "Role": "cdu.key.6"
     },
     {
       "Id": 39,
       "Type": "Button",
-      "Label": "7 Button"
+      "Label": "7 Button",
+      "Role": "cdu.key.7"
     },
     {
       "Id": 40,
       "Type": "Button",
-      "Label": "8 Button"
+      "Label": "8 Button",
+      "Role": "cdu.key.8"
     },
     {
       "Id": 41,
       "Type": "Button",
-      "Label": "9 Button"
+      "Label": "9 Button",
+      "Role": "cdu.key.9"
     },
     {
       "Id": 42,
       "Type": "Button",
-      "Label": ". Button"
+      "Label": ". Button",
+      "Role": "cdu.key.dot"
     },
     {
       "Id": 43,
       "Type": "Button",
-      "Label": "0 Button"
+      "Label": "0 Button",
+      "Role": "cdu.key.0"
     },
     {
       "Id": 44,
       "Type": "Button",
-      "Label": "+/- Button"
+      "Label": "+/- Button",
+      "Role": "cdu.key.plus-minus"
     },
     {
       "Id": 45,
       "Type": "Button",
-      "Label": "A Button"
+      "Label": "A Button",
+      "Role": "cdu.key.a"
     },
     {
       "Id": 46,
       "Type": "Button",
-      "Label": "B Button"
+      "Label": "B Button",
+      "Role": "cdu.key.b"
     },
     {
       "Id": 47,
       "Type": "Button",
-      "Label": "C Button"
+      "Label": "C Button",
+      "Role": "cdu.key.c"
     },
     {
       "Id": 48,
       "Type": "Button",
-      "Label": "D Button"
+      "Label": "D Button",
+      "Role": "cdu.key.d"
     },
     {
       "Id": 49,
       "Type": "Button",
-      "Label": "E Button"
+      "Label": "E Button",
+      "Role": "cdu.key.e"
     },
     {
       "Id": 50,
       "Type": "Button",
-      "Label": "F Button"
+      "Label": "F Button",
+      "Role": "cdu.key.f"
     },
     {
       "Id": 51,
       "Type": "Button",
-      "Label": "G Button"
+      "Label": "G Button",
+      "Role": "cdu.key.g"
     },
     {
       "Id": 52,
       "Type": "Button",
-      "Label": "H Button"
+      "Label": "H Button",
+      "Role": "cdu.key.h"
     },
     {
       "Id": 53,
       "Type": "Button",
-      "Label": "I Button"
+      "Label": "I Button",
+      "Role": "cdu.key.i"
     },
     {
       "Id": 54,
       "Type": "Button",
-      "Label": "J Button"
+      "Label": "J Button",
+      "Role": "cdu.key.j"
     },
     {
       "Id": 55,
       "Type": "Button",
-      "Label": "K Button"
+      "Label": "K Button",
+      "Role": "cdu.key.k"
     },
     {
       "Id": 56,
       "Type": "Button",
-      "Label": "L Button"
+      "Label": "L Button",
+      "Role": "cdu.key.l"
     },
     {
       "Id": 57,
       "Type": "Button",
-      "Label": "M Button"
+      "Label": "M Button",
+      "Role": "cdu.key.m"
 	},
     {
       "Id": 58,
       "Type": "Button",
-      "Label": "N Button"
+      "Label": "N Button",
+      "Role": "cdu.key.n"
     },
     {
       "Id": 59,
       "Type": "Button",
-      "Label": "O Button"
+      "Label": "O Button",
+      "Role": "cdu.key.o"
     },
     {
       "Id": 60,
       "Type": "Button",
-      "Label": "P Button"
+      "Label": "P Button",
+      "Role": "cdu.key.p"
     },
     {
       "Id": 61,
       "Type": "Button",
-      "Label": "Q Button"
+      "Label": "Q Button",
+      "Role": "cdu.key.q"
     },
     {
       "Id": 62,
       "Type": "Button",
-      "Label": "R Button"
+      "Label": "R Button",
+      "Role": "cdu.key.r"
     },
     {
       "Id": 63,
       "Type": "Button",
-      "Label": "S Button"
+      "Label": "S Button",
+      "Role": "cdu.key.s"
     },
     {
       "Id": 64,
       "Type": "Button",
-      "Label": "T Button"
+      "Label": "T Button",
+      "Role": "cdu.key.t"
     },
     {
       "Id": 65,
       "Type": "Button",
-      "Label": "U Button"
+      "Label": "U Button",
+      "Role": "cdu.key.u"
     },
     {
       "Id": 66,
       "Type": "Button",
-      "Label": "V Button"
+      "Label": "V Button",
+      "Role": "cdu.key.v"
     },
     {
       "Id": 67,
       "Type": "Button",
-      "Label": "W Button"
+      "Label": "W Button",
+      "Role": "cdu.key.w"
     },
     {
       "Id": 68,
       "Type": "Button",
-      "Label": "X Button"
+      "Label": "X Button",
+      "Role": "cdu.key.x"
     },
     {
       "Id": 69,
       "Type": "Button",
-      "Label": "Y Button"
+      "Label": "Y Button",
+      "Role": "cdu.key.y"
     },
     {
       "Id": 70,
       "Type": "Button",
-      "Label": "Z Button"
+      "Label": "Z Button",
+      "Role": "cdu.key.z"
     },
     {
       "Id": 71,
       "Type": "Button",
-      "Label": "/ Button"
+      "Label": "/ Button",
+      "Role": "cdu.key.slash"
     },
     {
       "Id": 72,
       "Type": "Button",
-      "Label": "SP Button"
+      "Label": "SP Button",
+      "Role": "cdu.key.space"
     },
     {
       "Id": 73,
       "Type": "Button",
-      "Label": "OVFY Button"
+      "Label": "OVFY Button",
+      "Role": "cdu.key.ovfy"
     },
     {
       "Id": 74,
       "Type": "Button",
-      "Label": "CLR Button"
+      "Label": "CLR Button",
+      "Role": "cdu.key.clr"
     },
 	{
       "Id": 51,

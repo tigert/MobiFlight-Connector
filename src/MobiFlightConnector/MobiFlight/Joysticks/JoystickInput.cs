@@ -37,5 +37,11 @@ namespace MobiFlight
         /// Friendly label for the input.
         /// </summary>
         public string Label;
+
+        /// <summary>
+        /// What the input does, as a dotted ID from Controllers/control-roles.json, e.g. "cdu.lsk.1l".
+        /// Inputs with the same role do the same job on different devices.
+        /// </summary>
+        public string Role;
     }
 }
